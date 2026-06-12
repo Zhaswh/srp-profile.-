@@ -1,0 +1,189 @@
+/* =============================================
+   Personal Research Profile — style.css
+   =============================================
+   Every part of the design is controlled by the
+   CSS Variables at the top — change one value
+   and the whole page updates automatically.
+   ============================================= */
+
+/* ---------- Theme Colors & Fonts (edit these!) ---------- */
+:root {
+  --bg:           #f8fafc;        /* page background */
+  --card-bg:      #ffffff;        /* card background */
+  --accent:       #6366f1;        /* main accent color (indigo) */
+  --accent-light: #e0e7ff;        /* light accent for borders/tags */
+  --text:         #0f172a;        /* heading / name text */
+  --body-text:    #475569;        /* paragraph text */
+  --muted:        #94a3b8;        /* footer, subtle text */
+  --tag-bg:       #e0e7ff;        /* interest tag background */
+  --tag-text:     #4338ca;        /* interest tag text */
+  --goal-bg:      #f0fdf4;        /* goal card background */
+  --goal-accent:  #22c55e;        /* goal card accent */
+  --font-main:    'Segoe UI', system-ui, -apple-system, sans-serif;
+  --radius:       16px;           /* rounded corners */
+}
+
+/* ---------- Reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ---------- Page ---------- */
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+/* ---------- Header ---------- */
+.header {
+  background: linear-gradient(135deg, var(--accent), #818cf8);
+  color: #ffffff;
+  text-align: center;
+  padding: 4rem 1.5rem 3rem;
+}
+
+.name {
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+.tagline {
+  font-size: 1.15rem;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+/* ---------- Container ---------- */
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 2rem 2.2rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04),
+              0 4px 12px rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.card h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.card p {
+  color: var(--body-text);
+}
+
+/* ---------- Interest Tags ---------- */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag {
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: transform 0.2s ease;
+}
+
+.tag:hover {
+  transform: translateY(-2px);
+}
+
+/* ---------- Skill List ---------- */
+.skill-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.skill-list li {
+  position: relative;
+  padding-left: 1.6rem;
+  color: var(--body-text);
+  font-size: 0.95rem;
+}
+
+.skill-list li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ---------- Goal Card ---------- */
+.goal-card {
+  background: var(--goal-bg);
+  border: 1px solid #bbf7d0;
+}
+
+.goal-card h2 {
+  color: var(--goal-accent);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  text-align: center;
+  padding: 1.5rem 1rem 2.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ---------- Subtle entrance animation ---------- */
+.card {
+  animation: fadeUp 0.5s ease both;
+}
+
+.card:nth-child(1) { animation-delay: 0.05s; }
+.card:nth-child(2) { animation-delay: 0.12s; }
+.card:nth-child(3) { animation-delay: 0.19s; }
+.card:nth-child(4) { animation-delay: 0.26s; }
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 500px) {
+  .header {
+    padding: 3rem 1rem 2rem;
+  }
+  .name {
+    font-size: 1.9rem;
+  }
+  .card {
+    padding: 1.5rem;
+  }
+}
